@@ -1,0 +1,600 @@
+/* What only the page of the forms needs. The rest is in settings.css, shared with the other plugins. */
+.opforms-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+}
+
+.openplug .opforms-bar :is(h2, p) {
+	margin: 0;
+}
+
+.openplug .opforms-bar .openplug-lead {
+	margin-top: 4px;
+}
+
+.opforms-bar > div:first-child {
+	flex: 1 1 260px;
+}
+
+.openplug .opforms-back {
+	margin: 0 0 12px;
+}
+
+.opforms-back a {
+	text-decoration: none;
+}
+
+.openplug .opforms-note {
+	clear: both;
+	margin: 0 0 12px;
+	color: var(--op-soft);
+}
+
+/* The ready-made forms */
+.openplug .opforms-gallery h3 {
+	margin: 32px 0 12px;
+	font-size: 14px;
+}
+
+.opforms-ready {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 16px;
+	margin: 0;
+}
+
+.openplug .opforms-search {
+	margin: 24px 0 0;
+}
+
+.openplug .opforms-search [type="search"] {
+	width: 100%;
+	max-width: 360px;
+}
+
+.openplug .opforms-nothing {
+	margin: 16px 0 0;
+}
+
+.openplug .opforms-gallery h3[hidden],
+.opforms-ready[hidden],
+.opforms-ready li[hidden] {
+	display: none;
+}
+
+.opforms-ready li {
+	display: grid;
+	margin: 0;
+}
+
+.openplug .opforms-ready .openplug-choice {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+	margin: 0;
+	padding: 12px 12px 16px;
+	color: inherit;
+	text-decoration: none;
+}
+
+.opforms-ready .openplug-choice:focus-visible {
+	outline: 2px solid var(--op-accent);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.opforms-look {
+	display: block;
+	height: 150px;
+	margin-bottom: 8px;
+	padding: 16px 16px 0;
+	border-radius: 4px;
+	background: var(--op-ground);
+	overflow: hidden;
+}
+
+.opforms-look svg {
+	width: 100%;
+	height: 100%;
+}
+
+.opforms-ready strong {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+}
+
+.opforms-ready .dashicons {
+	color: var(--op-accent);
+}
+
+.opforms-picture .is-label {
+	fill: #787c82;
+}
+
+.opforms-picture .is-text {
+	fill: #b5b9be;
+}
+
+.opforms-picture .is-box {
+	fill: #fff;
+	stroke: #b5b9be;
+}
+
+.opforms-picture .is-line {
+	fill: none;
+	stroke: #787c82;
+	stroke-width: 1.4;
+}
+
+.opforms-picture .is-button {
+	fill: var(--op-accent);
+}
+
+.opforms-none {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 32px;
+	padding-top: 24px;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug .opforms-none p {
+	margin: 0;
+}
+
+/* The list of the forms */
+.opforms-small {
+	float: left;
+	width: 44px;
+	height: 40px;
+	margin: 2px 12px 0 0;
+	padding: 4px 4px 0;
+	border: 1px solid var(--op-line);
+	border-radius: 4px;
+	background: var(--op-ground);
+	overflow: hidden;
+}
+
+.rtl .opforms-small {
+	float: right;
+	margin: 2px 0 0 12px;
+}
+
+.opforms-small svg {
+	width: 100%;
+	height: auto;
+}
+
+.openplug .wp-list-table .opforms-small ~ .row-actions {
+	margin-left: 66px;
+}
+
+.rtl .wp-list-table .opforms-small ~ .row-actions {
+	margin: 0 66px 0 0;
+}
+
+.opforms-words {
+	color: inherit;
+	text-decoration: none;
+}
+
+.openplug-tag.openplug-good {
+	background: var(--op-good-tint);
+	color: var(--op-good);
+}
+
+.openplug-tag.openplug-bad {
+	background: var(--op-bad-tint);
+	color: var(--op-bad);
+}
+
+/* Two things side by side */
+.opforms-two {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 24px;
+}
+
+.opforms-two.is-wide-first {
+	grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+}
+
+.openplug .opforms-two section.card {
+	max-width: none;
+	margin: 0;
+}
+
+.opforms-side {
+	display: grid;
+	gap: 24px;
+	min-width: 0;
+}
+
+/* The last of the first steps */
+.openplug .opforms-last > p {
+	margin: 0;
+	padding: 16px 32px;
+	font-size: 14px;
+}
+
+/* Who gets the messages */
+.opforms-people {
+	display: grid;
+	gap: 8px;
+	margin: 0 0 16px;
+}
+
+.opforms-people dt {
+	color: var(--op-soft);
+	font-size: 13px;
+}
+
+.opforms-people dd {
+	margin: 0;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.openplug .opforms-each {
+	display: grid;
+	gap: 8px;
+	margin: 12px 0 0;
+}
+
+.openplug .opforms-each li {
+	display: grid;
+	grid-template-columns: 110px minmax(0, 1fr);
+	align-items: center;
+	gap: 12px;
+	max-width: 420px;
+	margin: 0;
+}
+
+.openplug .opforms-each input {
+	width: 100%;
+	max-width: none;
+}
+
+.openplug .opforms-two .openplug-step .form-table :is(th, td) {
+	display: block;
+	width: auto;
+}
+
+/* Preview of a form */
+.opforms-stage {
+	padding: 16px;
+	border-top: 1px solid var(--op-line);
+	background: var(--op-ground);
+	overflow: hidden;
+}
+
+.opforms-stage iframe {
+	display: block;
+	width: 100%;
+	height: 420px;
+	margin: 0 auto;
+	border: 0;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 1px 3px rgb(0 0 0 / 15%);
+}
+
+.opforms-stage iframe.is-phone {
+	max-width: 390px;
+	border-radius: 20px;
+}
+
+.opforms-test {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.openplug-status .openplug-action {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+#opforms-place form > p {
+	margin-top: 0;
+}
+
+#opforms-place select {
+	margin: 4px 0 8px;
+}
+
+/* Emails */
+.opforms-mail {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	height: 420px;
+	margin: 0;
+	border: 1px solid var(--op-line);
+	border-radius: 4px;
+	background: #f6f7f7;
+}
+
+.openplug-preview .opforms-mail {
+	border-width: 1px 0 0;
+	border-radius: 0 0 var(--op-round) var(--op-round);
+}
+
+.opforms-mail[hidden] {
+	display: none;
+}
+
+pre.opforms-mail {
+	height: auto;
+	padding: 16px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.opforms-mail-top {
+	display: grid;
+	gap: 4px;
+	margin: 0 0 12px;
+}
+
+.opforms-mail-top div {
+	display: flex;
+	gap: 8px;
+}
+
+.opforms-mail-top dt {
+	flex: none;
+	min-width: 64px;
+	color: var(--op-soft);
+}
+
+.opforms-mail-top dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.openplug .opforms-result > .openplug-body {
+	border-top: 1px solid var(--op-line);
+}
+
+.opforms-result h3 {
+	margin: 0 0 8px;
+	font-size: 14px;
+}
+
+.opforms-result:focus {
+	outline: none;
+}
+
+/* One message */
+.opforms-rows {
+	margin: 0;
+	padding: 0 24px 12px;
+}
+
+.opforms-rows > div {
+	padding: 16px 0;
+	border-top: 1px solid var(--op-line);
+}
+
+.opforms-rows dt {
+	margin-bottom: 2px;
+	color: var(--op-soft);
+	font-size: 13px;
+}
+
+.opforms-rows dd {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+
+.opforms-connection {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.openplug .opforms-connection p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.opforms-files {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.opforms-file {
+	display: inline-grid;
+	gap: 8px;
+	max-width: 180px;
+	font-size: 13px;
+}
+
+.opforms-file img {
+	display: block;
+	width: 180px;
+	max-width: 100%;
+	height: 120px;
+	border: 1px solid var(--op-line);
+	border-radius: 4px;
+	background: #fff;
+	object-fit: contain;
+}
+
+.opforms-file span {
+	overflow-wrap: anywhere;
+}
+
+.opforms-state {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.opforms-switch {
+	display: inline-flex;
+	flex-wrap: wrap;
+}
+
+.openplug .opforms-switch .button {
+	position: relative;
+	margin: 0 -1px 0 0;
+	border-radius: 0;
+}
+
+.openplug .opforms-switch .button:first-child {
+	border-start-start-radius: 4px;
+	border-end-start-radius: 4px;
+}
+
+.openplug .opforms-switch .button:last-child {
+	border-start-end-radius: 4px;
+	border-end-end-radius: 4px;
+}
+
+.openplug .opforms-switch .button[aria-pressed="true"] {
+	z-index: 1;
+	border-color: var(--op-accent);
+	background: var(--op-chosen);
+	color: var(--op-chosen-ink);
+}
+
+.opforms-starred,
+.opforms-star[aria-pressed="true"] span {
+	color: #7a4d00;
+}
+
+.opforms-talk {
+	margin: 0;
+	padding: 0 24px;
+	list-style: none;
+}
+
+.opforms-talk > li {
+	margin: 0;
+	padding: 16px 0;
+	border-top: 1px solid var(--op-line);
+	overflow-wrap: anywhere;
+}
+
+.opforms-talk p {
+	margin: 0 0 8px;
+}
+
+.opforms-talk .opforms-who {
+	color: var(--op-soft);
+	font-size: 13px;
+}
+
+.opforms-write textarea {
+	margin-top: 8px;
+}
+
+.opforms-subject > summary {
+	cursor: pointer;
+}
+
+.opforms-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+@media (max-width: 960px) {
+	.opforms-two,
+	.opforms-two.is-wide-first {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 782px) {
+	/* No boxes to tick here, so no room for them. */
+	.openplug .wp-list-table > tbody > tr:not(.no-items, :has(.check-column)) {
+		padding-left: 16px;
+	}
+
+	.openplug-status .openplug-action,
+	.opforms-test,
+	.opforms-test select {
+		width: 100%;
+		max-width: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.opforms-ready {
+		gap: 12px;
+	}
+
+	.openplug .opforms-ready .openplug-choice {
+		display: grid;
+		grid-template-columns: 96px minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		column-gap: 16px;
+		padding: 12px;
+	}
+
+	.opforms-look {
+		grid-row: 1 / 3;
+		height: 84px;
+		margin: 0;
+		padding: 8px 8px 0;
+	}
+
+	.opforms-ready strong {
+		align-self: end;
+	}
+
+	.opforms-rows {
+		padding: 0 16px 8px;
+	}
+
+	.opforms-stage {
+		padding: 8px;
+	}
+
+	.openplug .opforms-last > p {
+		padding: 16px 24px;
+	}
+}
+
+/* A form from a sentence */
+.opforms-describe {
+	margin: 16px 0 8px;
+	padding: 16px;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+}
+
+.opforms-describe > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.opforms-describe input {
+	flex: 1 1 280px;
+	width: auto;
+}
+
+.opforms-describe .dashicons {
+	vertical-align: text-bottom;
+}
