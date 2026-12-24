@@ -1,0 +1,408 @@
+/* The editor of a form: what is added to the fields to change them where they are. */
+.opforms-choices {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.opforms-choices > li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 2px 0;
+	border-top: 2px solid transparent;
+}
+
+.opforms-choices > li.is-target {
+	border-top-color: var(--wp-admin-theme-color, #3858e9);
+}
+
+.opforms-choices > li.is-moving {
+	opacity: 0.4;
+}
+
+.openplug-form .opforms-choices input[type="text"],
+.openplug-form__field .opforms-choices input[type="text"] {
+	flex: 1;
+	width: auto;
+	min-width: 0;
+	min-height: 32px;
+	padding: 4px 8px;
+	border: 1px solid transparent;
+	border-radius: 3px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: text;
+}
+
+.openplug-form__field .opforms-choices input[type="text"]:hover {
+	border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.openplug-form__field .opforms-choices input[type="text"]:focus {
+	border-color: var(--wp-admin-theme-color, #3858e9);
+	outline: 1px solid var(--wp-admin-theme-color, #3858e9);
+}
+
+.opforms-dot {
+	flex: none;
+	box-sizing: border-box;
+	width: 16px;
+	height: 16px;
+	border: 1px solid currentColor;
+	border-radius: 3px;
+	opacity: 0.6;
+}
+
+.opforms-dot.is-round {
+	border-radius: 50%;
+}
+
+.opforms-move,
+.opforms-remove {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 3px;
+	background: none;
+	color: inherit;
+	font: 16px/1 sans-serif;
+	opacity: 0.55;
+	cursor: pointer;
+}
+
+.opforms-move {
+	cursor: grab;
+}
+
+:is(.opforms-move, .opforms-remove):is(:hover, :focus-visible) {
+	opacity: 1;
+	outline: 1px solid var(--wp-admin-theme-color, #3858e9);
+}
+
+.opforms-add {
+	margin: 4px 0 0;
+	padding: 4px 8px;
+	border: 1px dashed color-mix(in srgb, currentColor 45%, transparent);
+	border-radius: 3px;
+	background: none;
+	color: inherit;
+	font: 13px/1.6 sans-serif;
+	cursor: pointer;
+}
+
+.opforms-add:is(:hover, :focus-visible) {
+	border-color: var(--wp-admin-theme-color, #3858e9);
+	outline: 1px solid var(--wp-admin-theme-color, #3858e9);
+}
+
+/* "Add a field", above the button of the form. */
+.openplug-form__submit > .opforms-here,
+.openplug-form__field > .opforms-here {
+	display: block;
+	width: 100%;
+	margin: 0 0 1.25rem;
+}
+
+.openplug-form__field > .opforms-here {
+	margin: 1.25rem 0 0;
+}
+
+.opforms-here > .opforms-add {
+	width: 100%;
+	margin: 0;
+	padding: 10px;
+	font-size: 14px;
+}
+
+.opforms-menu .opforms-kinds {
+	width: 300px;
+	max-width: 100%;
+}
+
+.opforms-rules {
+	scroll-margin-top: 60px;
+}
+
+.opforms-elsewhere {
+	scroll-margin-top: 60px;
+}
+
+.openplug-form__field .opforms-choices input.opforms-price {
+	flex: 0 1 90px;
+	border-color: color-mix(in srgb, currentColor 35%, transparent);
+	text-align: end;
+}
+
+.opforms-step {
+	padding: 12px 0 4px;
+	border-top: 2px dashed color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.opforms-step-name {
+	display: block;
+	margin-bottom: 4px;
+	font: 600 12px/1.5 sans-serif;
+	opacity: 0.75;
+}
+
+.opforms-stars {
+	font-size: 1.8em;
+	line-height: 1.2;
+	letter-spacing: 0.1em;
+}
+
+.opforms-paper {
+	display: grid;
+	place-items: center;
+	min-height: 110px;
+	padding: 12px;
+	border: 1px dashed color-mix(in srgb, currentColor 45%, transparent);
+	border-radius: 3px;
+	font-size: 0.875em;
+	text-align: center;
+}
+
+/* The example is written inside the field itself. */
+.openplug-form__field input.opforms-example {
+	cursor: text;
+}
+
+.openplug-form__field textarea.opforms-example {
+	cursor: text;
+	font-style: normal;
+}
+
+.opforms-hint {
+	display: block;
+	margin-top: 4px;
+	font: 12px/1.5 sans-serif;
+	opacity: 0.75;
+}
+
+/* Side panels */
+.opforms-kinds {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin: 0;
+}
+
+.opforms-kinds .components-button {
+	justify-content: flex-start;
+	width: 100%;
+	height: auto;
+	min-height: 36px;
+	padding: 6px 8px;
+	font-size: 12px;
+	line-height: 1.3;
+	text-align: start;
+	white-space: normal;
+}
+
+.opforms-kinds .dashicon {
+	flex: none;
+	margin-inline-end: 6px;
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.opforms-stack {
+	display: grid;
+	gap: 16px;
+}
+
+.opforms-rule {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+}
+
+.opforms-rule > legend {
+	float: left;
+	width: 100%;
+	padding: 0;
+	font-weight: 600;
+}
+
+.opforms-wrong {
+	margin: 4px 0 0;
+	color: #b32d2e;
+	font-size: 12px;
+}
+
+.opforms-window .opforms-sizes {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 16px;
+}
+
+.opforms-window .opforms-sizes > :last-child {
+	margin-inline-start: auto;
+}
+
+.opforms-window iframe {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 60vh;
+	margin: 0 auto;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.opforms-window iframe.is-phone {
+	max-width: 390px;
+	border-radius: 20px;
+}
+
+.opforms-window iframe.is-mail {
+	height: 420px;
+}
+
+.opforms-window pre {
+	padding: 12px;
+	border: 1px solid #ddd;
+	background: #f6f7f7;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.openplug-form__field .opforms-example.is-example {
+	opacity: 0.75;
+}
+
+.openplug-form__field textarea.opforms-help {
+	min-height: 0;
+	margin-top: 4px;
+	padding: 2px 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.875em;
+	resize: none;
+}
+
+/* The preview beside the form: after the form, before the settings. */
+.interface-interface-skeleton__body:has(> .opforms-beside) > .interface-interface-skeleton__sidebar {
+	order: 2;
+}
+
+.opforms-beside {
+	order: 1;
+	flex: 0 0 clamp(340px, 32%, 480px);
+	min-width: 0;
+	border-inline-start: 1px solid #ddd;
+	background: #f6f7f7;
+}
+
+.opforms-beside > section {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.opforms-beside header {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 8px 8px 8px 16px;
+	border-bottom: 1px solid #ddd;
+	background: #fff;
+}
+
+.opforms-beside h2 {
+	flex: 1;
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.opforms-beside-page {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+	background: #fff;
+}
+
+.opforms-beside-page.is-phone {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 390px;
+	margin-inline: auto;
+	border-inline: 1px solid #ddd;
+}
+
+.opforms-beside iframe {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background: #fff;
+	transform-origin: 0 0;
+}
+
+[dir="rtl"] .opforms-beside iframe {
+	transform-origin: 100% 0;
+}
+
+.opforms-beside iframe.is-behind {
+	visibility: hidden;
+}
+
+.opforms-beside p {
+	margin: 0;
+	padding: 8px 16px;
+	border-top: 1px solid #ddd;
+	background: #fff;
+	color: #50575e;
+	font-size: 12px;
+}
+
+/* Half width is half here too. */
+.is-root-container:has(> .openplug-form__field) {
+	box-sizing: content-box;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 1.25rem;
+	max-width: var(--wp--style--global--content-size, 640px);
+	margin-inline: auto;
+}
+
+.is-root-container:has(> .openplug-form__field) > * {
+	grid-column: 1 / -1;
+	justify-self: stretch;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none !important;
+	margin: 0 !important;
+}
+
+.is-root-container > .openplug-form__field.is-half {
+	grid-column: auto;
+}
+
+@media (max-width: 600px) {
+	.is-root-container > .openplug-form__field.is-half {
+		grid-column: 1 / -1;
+	}
+}

@@ -1,0 +1,118 @@
+/* Layout only. Colours, type and buttons come from the theme. */
+.openplug-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--opforms-gap, 1.25rem);
+	align-items: flex-start;
+}
+.openplug-form > * { flex: 1 1 100%; margin: 0; min-width: 0; max-width: 100%; }
+.openplug-form > .is-half { flex-basis: calc(50% - var(--opforms-gap, 1.25rem) / 2); max-width: calc(50% - var(--opforms-gap, 1.25rem) / 2); }
+.openplug-form__field[hidden] { display: none; }
+@media (scripting: enabled) {
+	/* Until the script knows which fields to show, so that none flashes. */
+	.openplug-form:not([data-ready]) [data-if] { display: none; }
+}
+.openplug-form__field > label,
+.openplug-form__field legend { display: block; margin-bottom: 0.4rem; padding: 0; color: var(--opforms-label, inherit); font-size: var(--opforms-label-size, inherit); font-weight: var(--opforms-label-weight, 600); }
+.openplug-form__field fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.openplug-form__field :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 2.75em;
+	padding: var(--opforms-padding, 0.6em 0.75em);
+	border: var(--opforms-border, 1px) solid var(--opforms-border-color, color-mix(in srgb, currentColor 55%, transparent));
+	border-radius: var(--opforms-radius, 2px);
+	background-color: var(--opforms-background, transparent);
+	color: var(--opforms-text, inherit);
+	font: inherit;
+}
+.openplug-form__field textarea { resize: vertical; }
+.openplug-form .openplug-form__field select {
+	appearance: none;
+	padding-right: 2.75em;
+	background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
+	background-position: right calc(1em + 5px) center, right 1em center;
+	background-size: 6px 6px;
+	background-repeat: no-repeat;
+}
+.openplug-form__field .openplug-form__choice { display: flex; gap: 0.6em; align-items: baseline; margin: 0 0 0.4rem; color: inherit; font-size: inherit; font-weight: 400; }
+.openplug-form__field .openplug-form__choice input { flex: none; width: auto; }
+.openplug-form__help { display: block; margin-top: 0.35rem; font-size: 0.875em; }
+/* On its own background, so that it can be read on any color. */
+.openplug-form__error { display: none; width: fit-content; margin-top: 0.4rem; padding: 0.2em 0.6em; border-radius: 3px; background: #b32d2e; color: #fff; font-size: 0.875em; font-weight: 600; }
+.openplug-form__error:not(:empty) { display: block; }
+.openplug-form__field [aria-invalid="true"]:not([type="checkbox"], [type="radio"]) { border-color: #b32d2e; }
+.openplug-form__field ::placeholder { color: inherit; opacity: 0.65; }
+/* The open menu is drawn by the system, on its own background. */
+.openplug-form__field option { background: Canvas; color: CanvasText; }
+/* The icon of dates and times in the color of the text, so that it shows on dark fields too. */
+.openplug-form__field ::-webkit-calendar-picker-indicator {
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v3H3v16h18V5h-4V2h-2v3H9V2zm-2 8h14v9H5z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v3H3v16h18V5h-4V2h-2v3H9V2zm-2 8h14v9H5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.openplug-form__field [type="time"]::-webkit-calendar-picker-indicator {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m-1 3v6l5 3 1-1.700-4-2.300V7z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m-1 3v6l5 3 1-1.700-4-2.300V7z'/%3E%3C/svg%3E");
+}
+.openplug-form__price { opacity: 0.8; font-weight: 400; white-space: nowrap; }
+.openplug-form__total { display: flex; flex-wrap: wrap; gap: 0.25em 1em; align-items: baseline; justify-content: space-between; padding: 0.75rem 0; border-block: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.openplug-form__total[hidden] { display: none; }
+.openplug-form__sum { font-weight: var(--opforms-label-weight, 600); }
+.openplug-form__total output { font-size: 1.35em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.openplug-form__total .openplug-form__help { flex-basis: 100%; margin: 0; }
+.openplug-form__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.openplug-form__stars { display: flex; flex-wrap: wrap; gap: 0.15em; }
+.openplug-form__field .openplug-form__stars label { position: relative; display: block; margin: 0; cursor: pointer; line-height: 0; }
+.openplug-form__field .openplug-form__stars input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.openplug-form__stars svg { width: 2.25em; height: 2.25em; padding: 0.15em; box-sizing: border-box; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.openplug-form__stars label:has(input:checked) svg,
+.openplug-form__stars label:has(~ label input:checked) svg { fill: #f5b301; stroke: #8a6100; }
+.openplug-form__stars label:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 1px; border-radius: 3px; }
+@supports not selector(:has(a)) {
+	/* Without it the stars could not fill up: plain numbers, then. */
+	.openplug-form__stars svg { display: none; }
+	.openplug-form__field .openplug-form__stars :is(input, .openplug-form__said) { position: static; width: auto; height: auto; opacity: 1; clip-path: none; line-height: 1.5; }
+	.openplug-form__stars { gap: 1em; }
+}
+.openplug-form__parts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; }
+.openplug-form__parts label { grid-column: span 3; margin: 0; }
+.openplug-form__parts .is-street { grid-column: 1 / -1; }
+.openplug-form__parts .is-postcode { grid-column: span 2; }
+.openplug-form__parts .is-postcode + .is-city { grid-column: span 4; }
+.openplug-form__parts label > span { display: block; margin-bottom: 0.2rem; font-size: 0.875em; }
+.openplug-form__sign { position: relative; margin-bottom: 0.5rem; }
+.openplug-form__sign[hidden] { display: none; }
+.openplug-form__sign canvas { display: block; box-sizing: border-box; width: 100%; aspect-ratio: 10 / 3; border: var(--opforms-border, 1px) solid var(--opforms-border-color, color-mix(in srgb, currentColor 55%, transparent)); border-radius: var(--opforms-radius, 2px); background: linear-gradient(#bbb, #bbb) center 78% / 88% 1px no-repeat #fff; touch-action: none; cursor: crosshair; }
+:is(.openplug-form__clear, .openplug-form__back) { padding: 0.4em 0.6em; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.openplug-form__sign .openplug-form__clear { position: absolute; top: 0; inset-inline-end: 0; color: #333; font-size: 0.875em; }
+.openplug-form__files { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.openplug-form__files:empty { display: none; }
+.openplug-form__files li { display: flex; align-items: center; gap: 0.5em; max-width: 100%; margin: 0; padding: 0.3em; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 4px; font-size: 0.875em; }
+.openplug-form__files img { width: 3em; height: 3em; border-radius: 2px; object-fit: cover; }
+.openplug-form__files span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.openplug-form__files button { min-width: 2em; min-height: 2em; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.2em; cursor: pointer; }
+/* Step by step */
+.openplug-form__step { font-size: 1.2em; font-weight: 600; }
+.openplug-form > [data-away] { display: none; }
+.openplug-form__progress[hidden], .openplug-form__moves[hidden], .openplug-form__moves [hidden] { display: none; }
+.openplug-form__where { margin: 0 0 0.5rem; font-weight: 600; }
+.openplug-form__where:focus { outline: none; }
+.openplug-form__progress progress { display: block; appearance: none; width: 100%; height: 6px; border: 0; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 18%, transparent); color: inherit; }
+.openplug-form__progress progress::-webkit-progress-bar { background: transparent; }
+.openplug-form__progress progress::-webkit-progress-value { border-radius: 3px; background: currentColor; transition: inline-size 0.25s; }
+.openplug-form__progress progress::-moz-progress-bar { border-radius: 3px; background: currentColor; }
+.openplug-form__moves { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.openplug-form__draft { font-size: 0.875em; }
+@media (scripting: enabled) {
+	.openplug-form[data-flow]:not([data-ready]) > :is(.openplug-form__step ~ *, .openplug-form__step) { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.openplug-form__progress progress::-webkit-progress-value { transition: none; }
+}
+.openplug-form__status:empty { display: none; }
+.openplug-form__status { padding: 0.75rem 1rem; border: 1px solid currentColor; }
+.openplug-form__trap { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 600px) {
+	.openplug-form > .is-half { flex-basis: 100%; max-width: 100%; }
+}
