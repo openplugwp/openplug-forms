@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       OPForms
  * Description:       Forms ready in two steps, styled by your theme, with every message kept on your own site.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            OpenPlugWP
@@ -18,7 +18,7 @@ namespace OpenPlug\Forms;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const FORM    = 'openplug_form';
 const ENTRY   = 'openplug_entry';
 const SPAM    = 'openplug_spam';

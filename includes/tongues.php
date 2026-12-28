@@ -245,12 +245,11 @@ add_filter(
 		$texts = array();
 		$forms = current_user_can( 'edit_pages' ) ? get_posts(
 			array(
-				'post_type'        => FORM,
-				'post_status'      => 'publish',
-				'numberposts'      => 200,
-				'orderby'          => 'title',
-				'order'            => 'ASC',
-				'suppress_filters' => true,
+				'post_type'   => FORM,
+				'post_status' => 'publish',
+				'numberposts' => 200,
+				'orderby'     => 'title',
+				'order'       => 'ASC',
 			)
 		) : array();
 		foreach ( $forms as $form ) {
