@@ -2,14 +2,14 @@
 /**
  * Plugin Name:       OPForms
  * Description:       Forms ready in two steps, styled by your theme, with every message kept on your own site.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            OpenPlugWP
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       openplug-forms
- * Update URI:        false
+ * Update URI:        https://openplugwp.com/plugins/openplug-forms/
  *
  * @package OpenPlug\Forms
  */
@@ -18,7 +18,7 @@ namespace OpenPlug\Forms;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 const FORM    = 'openplug_form';
 const ENTRY   = 'openplug_entry';
 const SPAM    = 'openplug_spam';

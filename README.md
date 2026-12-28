@@ -70,12 +70,13 @@ Without git: **Code → Download ZIP**, unzip it, rename the folder to `openplug
 - The messages can be read by who can edit the pages of other people: administrators, editors and, in a shop, its managers.
 - To stop floods, a scrambled form of the visitor's address is counted for a short time. It is never saved with the message.
 - Without JavaScript, what was typed in a form with a mistake waits for the page to load again: it is deleted as soon as it is shown, or after 10 minutes.
-- It contacts no other server, unless you choose it in a form: then the answers go to the address you write (webhook or chat), or the email address and the name of who ticks the consent go to Mailchimp (api.mailchimp.com) or Brevo (api.brevo.com). The keys of these services are kept encrypted. What did not arrive is kept for 30 days, to send it again.
+- For its work it contacts no other server, unless you choose it in a form: then the answers go to the address you write (webhook or chat), or the email address and the name of who ticks the consent go to Mailchimp (api.mailchimp.com) or Brevo (api.brevo.com). The keys of these services are kept encrypted. What did not arrive is kept for 30 days, to send it again.
 - Answers and private notes stay with the message: they are deleted, exported and erased together with it.
 - With “Keep what they write until they send it”, the draft is only in the browser of the visitor, for three days, without files, signatures and consents.
 - The logo in the emails is a picture of your site: mail programs load it from there when the email is opened. Without a logo there is only the name.
 - The address that receives the forms stays open also if the site closes the REST API to visitors. It only receives.
 - Deleting the plugin **deletes forms, messages and files**. Export the messages first if you need them.
+- The copy from openplugwp.com asks our site for the list of the new versions, when WordPress looks for its own. The list is the same for everybody: the question does not say which site asks, nor which plugins it has. `add_filter( 'openplug_updates', '__return_false' );` turns it off.
 
 ## What it leaves out
 
